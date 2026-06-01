@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Галерея - Джон Гарик</title>
+    <link rel="stylesheet" href="style.css">  
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <header class="gallery-header">
+        <div class="header-content">
+            <h1><i class="fas fa-images"></i> Фотогалерея</h1>
+            <p class="subtitle">Коллекция изображений по теме: <span class="theme-name">Джон Гарик</span></p>
+        </div>
+        <nav class="main-nav">
+            <ul class="flex-nav">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-home"></i> Главная</a></li>
+                <li><a href="gallery.html" class="nav-link active"><i class="fas fa-camera"></i> Галерея</a></li>
+                <li><a href="contacts.html" class="nav-link"><i class="fas fa-envelope"></i> Контакты</a></li>
+                <li><a href="#" class="nav-link"><i class="fas fa-info-circle"></i> О проекте</a></li>
+            </ul>
+        </nav>
+    </header>
+    
+    <main class="gallery-container">
+        <div class="controls-panel">
+            <div class="stats">
+                <span class="stat-item">
+                    <i class="fas fa-image"></i>
+                    Изображений: <span id="image-counter">0</span>
+                </span>
+                <span class="stat-item">
+                    <i class="fas fa-heart"></i>
+                    Всего лайков: <span id="total-likes">0</span>
+                </span>
+            </div>
+            <div class="view-controls">
+                <button id="grid-view" class="view-btn active">
+                    <i class="fas fa-th"></i> Сетка
+                </button>
+                <button id="list-view" class="view-btn">
+                    <i class="fas fa-list"></i> Список
+                </button>
+            </div>
+        </div>
+        
+        <div class="filters">
+            <h3><i class="fas fa-filter"></i> Фильтры:</h3>
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="nature">Природа</button>
+                <button class="filter-btn" data-filter="city">Город</button>
+                <button class="filter-btn" data-filter="people">Люди</button>
+            </div>
+        </div>
+        
+        <!-- ГАЛЕРЕЯ НА FLEXBOX -->
+        <div class="gallery-grid" id="image-gallery">
+            <!-- Карточки изображений будут добавлены здесь -->
+             <!-- Карточка 1 -->
+            <article class="image-card" data-category="nature">
+                <div class="card-image">
+                    <img src="images/image1.jpeg" alt="Джон Гарик в прикольной кепке" class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="1">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - образ</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 15 марта 2024</p>
+                    <p class="image-description">Джон Гарик, показывает свой силь одежды. На этой фотографии он стоит в прикольном образе, где сочетается кепка и футболка.</p>
+                    <div class="image-tags">
+                        <span class="tag">одежда</span>
+                        <span class="tag">портрет</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 2 -->
+            <article class="image-card" data-category="city">
+                <div class="card-image">
+                    <img src="images/image2.jpg" alt="Джон Гарик - деньги." class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - Заработок</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 марта 2024</p>
+                    <p class="image-description">Джон гарик, стоит со своими деньгами. Эти деньги он получил с трека "На с*ка".</p>
+                    <div class="image-tags">
+                        <span class="tag">деньги</span>
+                        <span class="tag">портрет</span>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Карточка 3 -->
+            <article class="image-card" data-category="city">
+                <div class="card-image">
+                    <img src="images/image3.jpg" alt="Джон Гарик - портрет." class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - Новогодний</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 марта 2024</p>
+                    <p class="image-description">А на этой фотографии мы можем увидеть, как, Джон Гарик, был одет на новый год, в этом же образе, он снимал сниппет на трек "Сиять".</p>
+                    <div class="image-tags">
+                        <span class="tag">праздник</span>
+                        <span class="tag">новый год</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 4 -->
+            <article class="image-card" data-category="city">
+                <div class="card-image">
+                    <img src="images/image4.jpg" alt="Джон Гарик - Квиз." class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - Квиз</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 марта 2024</p>
+                    <p class="image-description">Еще одно важное событие репера. Это ФФМ Квиз в котором он учавствовал.</p>
+                    <div class="image-tags">
+                        <span class="tag">шоу</span>
+                        <span class="tag">квиз</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 5 -->
+            <article class="image-card" data-category="city">
+                <div class="card-image">
+                    <img src="images/image5.jpg" alt="Джон Гарик - Детс." class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - Афиша</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 марта 2024</p>
+                    <p class="image-description">Афиша Джон Гарика практически всегда в одном стиле. Его фотография в красивой одежде и с серьезным лицом.</p>
+                    <div class="image-tags">
+                        <span class="tag">концерт</span>
+                        <span class="tag">портрет</span>
+                    </div>
+                </div>
+            </article>
+            <!-- Карточка 6 -->
+            <article class="image-card" data-category="city">
+                <div class="card-image">
+                    <img src="images/image6.jpeg" alt="Детство - Джон Гарик" class="gallery-img" loading="lazy">
+                    <div class="image-overlay">
+                        <button class="like-btn" data-id="2">
+                            <i class="far fa-heart"></i>
+                            <span class="like-count">0</span>
+                        </button>
+                        <button class="zoom-btn">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                    </div>
+                </div>
+                <div class="card-content">
+                    <h3 class="image-title">Джон Гарик - Детство</h3>
+                    <p class="image-date"><i class="far fa-calendar"></i> 20 марта 2024</p>
+                    <p class="image-description">Это детская фотография Джон Гарика. Просто беззаботное детство.</p>
+                    <div class="image-tags">
+                        <span class="tag">детство</span>
+                        <span class="tag">портрет</span>
+                    </div>
+                </div>
+            </article>
+        </div>
+        
+        <aside class="gallery-info">
+            <h3><i class="fas fa-lightbulb"></i> Интересный факт</h3>
+            <p>Первые записи Джона Гарика (Игоря Строкова) начались в 2008 году под именем TRXSTR. </p>
+        </aside>
+    </main>
+    
+    <footer class="gallery-footer">
+        <div class="footer-content">
+            <p>© <span id="current-year">2026(2067)</span> Гриша. Все права защищены.</p>
+            <p class="js-status">JavaScript загружен и работает!</p>
+        </div>
+    </footer>
+    
+    <!-- ПОДКЛЮЧЕНИЕ JAVASCRIPT -->
+    <script src="script.js"></script>
+</body>
+</html>

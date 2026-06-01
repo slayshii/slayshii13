@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Контакты</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="contacts-page">
+    <header>
+        <h1>Контакты</h1>
+        <p class="subtitle">Свяжитесь со мной по любому вопросу по сайту</p>
+
+        <nav>
+            <ul class="flex-nav">
+                <li><a href="index.html">Главная</a></li>
+                <li><a href="gallery.html">Галерея</a></li>
+                <li><a href="contacts.html" class="active">Контакты</a></li>
+                <li><a href="#">Факты (скоро)</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="contacts-container">
+        <section class="contact-card" aria-labelledby="card-title">
+            <h2 id="card-title">Информация</h2>
+
+            <ul class="info-list">
+                <li class="info-item info-person">
+                    <span class="label">Разработчик:</span>
+                    <span class="value">Березкин Георгий</span>
+                </li>
+                <li class="info-item info-email">
+                    <span class="label">Email:</span>
+                    <a class="value" href="mailto:berezkin@example.com">berezkin@mail.ru</a>
+                </li>
+                <li class="info-item info-spec">
+                    <span class="label">Специализация:</span>
+                    <span class="value">Сайт о биографиях и проектах (тема: Джон Гарик)</span>
+                </li>
+                <li class="info-item info-geo">
+                    <span class="label">Локация:</span>
+                    <span class="value">Россия, Москва</span>
+                </li>
+            </ul>
+
+            <div class="social-block" aria-label="Социальные сети">
+                <h3>Соцсети и мессенджеры</h3>
+                <div class="social-links">
+                    <a class="social-link" href="https://t.me/" target="_blank" rel="noopener">Telegram</a>
+                    <a class="social-link" href="https://vk.com/" target="_blank" rel="noopener">VK</a>
+                    <a class="social-link" href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="form-card" aria-labelledby="form-title">
+            <h2 id="form-title">Форма обратной связи</h2>
+
+            <form class="contact-form" action="#" method="post" novalidate>
+                <div class="field">
+                    <label class="field-label required" for="name">Имя</label>
+                    <input class="field-control" type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
+                    <small class="hint">Минимум 2 символа.</small>
+                </div>
+
+                <div class="field">
+                    <label class="field-label required" for="email">Email</label>
+                    <input class="field-control" type="email" id="email" name="email" required placeholder="name@example.com">
+                    <small class="hint">Проверяется формат email.</small>
+                </div>
+
+                <div class="field">
+                    <label class="field-label" for="topic">Тема сообщения</label>
+                    <select class="field-control" id="topic" name="topic">
+                        <option value="question">Вопрос по сайту</option>
+                        <option value="bug">Нашёл ошибку</option>
+                        <option value="idea">Идея/предложение</option>
+                        <option value="other">Другое</option>
+                    </select>
+                </div>
+
+                <div class="field">
+                    <label class="field-label required" for="message">Сообщение</label>
+                    <textarea class="field-control" id="message" name="message" rows="6" required placeholder="Опишите вопрос или предложение..."></textarea>
+                    <small class="hint">Пожалуйста, пишите по делу.</small>
+                </div>
+
+                <div class="field field-inline">
+                    <input class="check" type="checkbox" id="agree" name="agree" required>
+                    <label class="check-label required" for="agree">Согласен(на) на обработку персональных данных</label>
+                </div>
+
+                <button class="btn-submit" type="submit">Отправить</button>
+
+                <p class="form-note">* Поля со звёздочкой обязательны для заполнения.</p>
+            </form>
+        </section>
+
+        <section class="extra-card" aria-labelledby="extra-title">
+            <h2 id="extra-title">Дополнительно</h2>
+
+            <div class="extra-grid">
+                <div class="extra-box">
+                    <h3>График доступности</h3>
+                    <ul class="schedule">
+                        <li>Пн–Пт: 10:00–18:00</li>
+                        <li>Сб: 12:00–16:00</li>
+                        <li>Вс: выходной</li>
+                    </ul>
+                </div>
+
+                <div class="extra-box">
+                    <h3>FAQ</h3>
+                    <ol class="faq">
+                        <li>
+                            <strong>Когда ответите?</strong>
+                            <span>Обычно в течение 1–2 дней.</span>
+                        </li>
+                        <li>
+                            <strong>Можно ли использовать материалы?</strong>
+                            <span>Да, но желательно указывать источник.</span>
+                        </li>
+                        <li>
+                            <strong>Как предложить правку?</strong>
+                            <span>Напишите через форму и укажите страницу/раздел.</span>
+                        </li>
+                    </ol>
+                </div>
+
+                <div class="extra-box">
+                    <h3>Как связаться быстро</h3>
+                    <p class="steps">
+                        1) Выберите тему, <br>
+                        2) Напишите коротко и понятно, <br>
+                        3) Оставьте email для ответа.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="page-footer">
+        <p>© Георгий, студент 1 курса, 2026</p>
+    </footer>
+</body>
+</html>
