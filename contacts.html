@@ -57,7 +57,7 @@
         <section class="form-card" aria-labelledby="form-title">
             <h2 id="form-title">Форма обратной связи</h2>
 
-            <form class="contact-form" action="#" method="post" novalidate>
+            <form class="contact-form" id="contactForm" novalidate>
                 <div class="field">
                     <label class="field-label required" for="name">Имя</label>
                     <input class="field-control" type="text" id="name" name="name" required placeholder="Как к вам обращаться?">
@@ -91,7 +91,7 @@
                     <label class="check-label required" for="agree">Согласен(на) на обработку персональных данных</label>
                 </div>
 
-                <button class="btn-submit" type="submit">Отправить</button>
+                <button class="btn-submit" type="button" onclick="submitForm()">Отправить</button>
 
                 <p class="form-note">* Поля со звёздочкой обязательны для заполнения.</p>
             </form>
@@ -143,5 +143,112 @@
     <footer class="page-footer">
         <p>© Георгий, студент 1 курса, 2026</p>
     </footer>
+
+    <!-- МОДАЛЬНОЕ ОКНО (РАБОТАЕТ) -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h3>Сообщение отправлено!</h3>
+            <p>Спасибо! Я отвечу вам в ближайшее время.</p>
+            <button onclick="closeModal()">Хорошо</button>
+        </div>
+    </div>
+
+    <script>
+        // Функция для отправки формы
+        function submitForm() {
+            // Получаем значения полей
+            let name = document.getElementById('name');
+            let email = document.getElementById('email');
+            let message = document.getElementById('message');
+            let agree = document.getElementById('agree');
+            
+            let isValid = true;
+            let errorMessage = '';
+            
+            // Проверяем имя
+            if (!name.value || name.value.trim() === '') {
+                name.style.borderColor = 'red';
+                errorMessage += '• Введите имя\n';
+                isValid = false;
+            } else if (name.value.length < 2) {
+                name.style.borderColor = 'red';
+                errorMessage += '• Имя должно быть не менее 2 символов\n';
+                isValid = false;
+            } else {
+                name.style.borderColor = '';
+            }
+            
+            // Проверяем email
+            if (!email.value || email.value.trim() === '') {
+                email.style.borderColor = 'red';
+                errorMessage += '• Введите email\n';
+                isValid = false;
+            } else if (!email.value.includes('@') || !email.value.includes('.')) {
+                email.style.borderColor = 'red';
+                errorMessage += '• Введите корректный email\n';
+                isValid = false;
+            } else {
+                email.style.borderColor = '';
+            }
+            
+            // Проверяем сообщение
+            if (!message.value || message.value.trim() === '') {
+                message.style.borderColor = 'red';
+                errorMessage += '• Введите сообщение\n';
+                isValid = false;
+            } else if (message.value.length < 10) {
+                message.style.borderColor = 'red';
+                errorMessage += '• Сообщение должно быть не менее 10 символов\n';
+                isValid = false;
+            } else {
+                message.style.borderColor = '';
+            }
+            
+            // Проверяем чекбокс
+            if (!agree.checked) {
+                errorMessage += '• Необходимо согласие на обработку данных\n';
+                isValid = false;
+            }
+            
+            // Если всё заполнено правильно
+            if (isValid) {
+                showModal();
+                document.getElementById('contactForm').reset();
+                // Сбрасываем цвета рамок
+                name.style.borderColor = '';
+                email.style.borderColor = '';
+                message.style.borderColor = '';
+            } else {
+                alert('Пожалуйста, исправьте ошибки:\n' + errorMessage);
+            }
+        }
+        
+        // Показать модальное окно
+        function showModal() {
+            let modal = document.getElementById('successModal');
+            modal.classList.add('show');
+            
+            setTimeout(function() {
+                modal.classList.remove('show');
+            }, 4000);
+        }
+        
+        // Закрыть модальное окно
+        function closeModal() {
+            document.getElementById('successModal').classList.remove('show');
+        }
+        
+        // Убираем красную рамку при вводе
+        document.getElementById('name').addEventListener('input', function() {
+            this.style.borderColor = '';
+        });
+        document.getElementById('email').addEventListener('input', function() {
+            this.style.borderColor = '';
+        });
+        document.getElementById('message').addEventListener('input', function() {
+            this.style.borderColor = '';
+        });
+    </script>
 </body>
 </html>
